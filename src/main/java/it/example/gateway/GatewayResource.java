@@ -122,9 +122,9 @@ public class GatewayResource {
         Response.ResponseBuilder rb = Response.status(backendResponse.statusCode())
                 .entity(backendResponse.body());
 
-        // Propagazione degli header della risposta
+        // Propagazione degli header della risposta (esclusi pseudo-header HTTP/2 che iniziano con ":")
         backendResponse.headers().map().forEach((name, values) -> {
-            if (!EXCLUDED_HEADERS.contains(name.toLowerCase())) {
+            if (!name.startsWith(":") && !EXCLUDED_HEADERS.contains(name.toLowerCase())) {
                 values.forEach(v -> rb.header(name, v));
             }
         });
